@@ -47,6 +47,9 @@ function collectPilot(state) {
     tx = ship.x + (dx / d) * 170 * away + (best ? (best.x - ship.x) * 0.3 : 0);
     ty = ship.y + (dy / d) * 170 * away + (best ? (best.y - ship.y) * 0.3 : 0);
   }
+  // Keep the steering target in-frame so the staged ship stays visible.
+  tx = Math.max(100, Math.min(1180, tx));
+  ty = Math.max(120, Math.min(660, ty));
   const dx = tx - ship.x;
   const dy = ty - ship.y;
   const len = Math.max(1, Math.hypot(dx, dy));
@@ -126,7 +129,9 @@ export function stageShot(name, world) {
     runFor(world, 3, collectPilot);
     return { screen: world.state.over ? SCREEN_OVER : SCREEN_PLAY, best: 0 };
   }
-  // over: fly recklessly into the hazards until all three lives are gone.
+  // over: play a little first so the final score is a real run's score, then fly
+  // recklessly into the hazards until all three lives are gone.
+  runFor(world, 6, collectPilot);
   let elapsed = 0;
   while (!world.state.over && elapsed < OVER_LIMIT_SECONDS) {
     world.step(STEP, recklessPilot(world.state), false);

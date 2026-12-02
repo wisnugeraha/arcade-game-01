@@ -110,7 +110,7 @@ export function createWorld(random) {
   function spawnPos(margin) {
     return {
       x: margin + random() * (FIELD.width - margin * 2),
-      y: 90 + random() * (FIELD.height - 90 - margin),
+      y: 120 + random() * (FIELD.height - 120 - margin),
     };
   }
 
@@ -341,8 +341,8 @@ export function createWorld(random) {
     // The field wraps: flying off one edge comes back on the other.
     if (ship.x < -20) ship.x += FIELD.width + 40;
     if (ship.x > FIELD.width + 20) ship.x -= FIELD.width + 40;
-    if (ship.y < 60) ship.y = 60;
-    if (ship.y > FIELD.height + 20) ship.y = 80;
+    if (ship.y < 100) ship.y = 100;
+    if (ship.y > FIELD.height + 20) ship.y = 110;
     if (ship.invulnerable > 0) ship.invulnerable = Math.max(0, ship.invulnerable - dt);
     // Trail follows the ship.
     ship.trail.pop();
@@ -356,7 +356,7 @@ export function createWorld(random) {
       o.y += o.vy * dt;
       if (o.x < -20) o.x += FIELD.width + 40;
       if (o.x > FIELD.width + 20) o.x -= FIELD.width + 40;
-      if (o.y < 70) { o.y = 70; o.vy = Math.abs(o.vy); }
+      if (o.y < 100) { o.y = 100; o.vy = Math.abs(o.vy); }
       if (o.y > FIELD.height + 20) { o.y = FIELD.height + 20; o.vy = -Math.abs(o.vy); }
     }
     for (const a of asteroids) {
@@ -366,7 +366,7 @@ export function createWorld(random) {
       a.angle += a.spin * dt;
       if (a.x < -60) a.x += FIELD.width + 120;
       if (a.x > FIELD.width + 60) a.x -= FIELD.width + 120;
-      if (a.y < 40) { a.y = 40; a.vy = Math.abs(a.vy); }
+      if (a.y < 100) { a.y = 100; a.vy = Math.abs(a.vy); }
       if (a.y > FIELD.height + 60) { a.y = FIELD.height + 60; a.vy = -Math.abs(a.vy); }
     }
     for (const m of mines) {
@@ -376,7 +376,7 @@ export function createWorld(random) {
       m.y += m.vy * dt;
       if (m.x < -40) m.x += FIELD.width + 80;
       if (m.x > FIELD.width + 40) m.x -= FIELD.width + 80;
-      if (m.y < 70) { m.y = 70; m.vy = Math.abs(m.vy); }
+      if (m.y < 100) { m.y = 100; m.vy = Math.abs(m.vy); }
       if (m.y > FIELD.height + 40) { m.y = FIELD.height + 40; m.vy = -Math.abs(m.vy); }
     }
 
